@@ -22,7 +22,7 @@ violences en ligne, santé). Les contraintes de départ :
 | Besoin | Choix | Pourquoi |
 | --- | --- | --- |
 | Logiciel de formation | **Moodle 5.0** (branche LTS) | Libre (GPL), le plus répandu des LMS, application mobile officielle gratuite, suivi d'achèvement et quiz intégrés |
-| Hébergement | Serveur Linux (Ubuntu) de l'association, Nginx, PHP-FPM 8.3, MariaDB 10.11 | Même serveur que les autres sites d'ABLOGUI : pas de coût supplémentaire |
+| Hébergement | Serveur Linux de l'association, avec Nginx, PHP et MariaDB | Pas de licence ni d'abonnement : seul le serveur est à payer |
 | Accès mobile | Application **Moodle** (Android et iOS) via le service web mobile de Moodle | Lecture des cours sur téléphone, avec téléchargement pour lecture hors connexion |
 | Attestations | Extension **Custom certificate** (`mod_customcert`) | Attestation PDF générée automatiquement, avec code unique et QR code de vérification |
 | Motivation | Extension **Level Up! XP** (`block_xp`) | Points et niveaux qui récompensent la progression |
@@ -32,12 +32,12 @@ violences en ligne, santé). Les contraintes de départ :
 
 1. **Récupérer Moodle depuis son dépôt Git officiel**, sur la branche stable `MOODLE_500_STABLE`. Les mises à jour se
    font ensuite par `git pull`, puis `php admin/cli/upgrade.php`.
-2. **Séparer le code et les données** : le code dans `/var/www/…`, les fichiers déposés (`moodledata`) dans un dossier
-   hors de la racine web, la base dans MariaDB (jeu de caractères `utf8mb4`).
-3. **Isoler le site** : un pool PHP-FPM dédié qui tourne sous un utilisateur système propre à Moodle, pour qu'une faille
-   dans un autre site du serveur ne donne pas accès à la plateforme (et inversement).
-4. **Configurer Nginx** : HTTPS (certificat Let's Encrypt), redirection du `www`, et blocage des dossiers internes
-   (`cache`, `temp`, `lang`, sources SASS du thème).
+2. **Séparer le code et les données** : les fichiers déposés par les utilisateurs dans un dossier hors de la partie
+   publique du site, la base dans MariaDB (jeu de caractères `utf8mb4`).
+3. **Isoler le site** : s'il partage un serveur avec d'autres sites, le faire tourner sous son propre compte système,
+   pour qu'une faille dans l'un ne donne pas accès aux autres.
+4. **Configurer le serveur web** : HTTPS (certificat Let's Encrypt gratuit) et blocage des dossiers internes de Moodle,
+   comme l'indique la documentation officielle.
 5. **Lancer le cron Moodle toutes les minutes** : envoi des courriels, calcul des achèvements, génération des
    attestations, nettoyage.
 6. **Installer les extensions** du tableau ci-dessus depuis le répertoire officiel des plugins Moodle, puis lancer la
@@ -59,16 +59,14 @@ violences en ligne, santé). Les contraintes de départ :
 
 ### Un formulaire d'inscription simplifié
 
-Le formulaire standard de Moodle demande un nom d'utilisateur, deux fois le courriel, la ville et le pays. Beaucoup de
-jeunes abandonnaient à cette étape, ou oubliaient ensuite leur nom d'utilisateur. ABLOGUI l'a réduit à quatre champs :
+Le formulaire standard de Moodle demande un nom d'utilisateur, deux fois le courriel, la ville et le pays. Pour qu'il
+soit rapide à remplir sur un téléphone, et qu'on n'ait pas d'identifiant à retenir, ABLOGUI l'a réduit à quatre champs :
 **prénom, nom, courriel, mot de passe**.
 
 - Le **courriel sert de nom d'utilisateur** : il est recopié automatiquement à l'envoi du formulaire.
 - La page « mot de passe oublié » ne demande plus que le courriel.
 
-Ces changements ont été faits directement dans trois fichiers de Moodle (`login/signup.php`, `login/signup_form.php`,
-`login/forgot_password_form.php`). C'est simple, mais il faut les réappliquer à chaque mise à jour de Moodle. Voir la
-section 8 pour une manière plus propre.
+Voir la section 7 pour la manière de faire ces changements sans compliquer les mises à jour de Moodle.
 
 ## 5. Le modèle de cours
 
@@ -136,34 +134,21 @@ appliqués à chaque cours qui contient le bloc.
 Les points sont volontairement plus élevés pour **participer** (forum, quiz, devoir) que pour **consulter**, afin de
 récompenser l'effort plutôt que les clics.
 
-## 7. État de la plateforme
+## 7. Ce que nous referions autrement
 
-Au 8 décembre 2026 :
-
-- **636 comptes** créés depuis l'ouverture, le 21 avril 2026 ;
-- **2 cours ouverts** : « Comprendre les violences basées sur le genre facilitées par la technologie » (76 inscrits)
-  et « Contraception chez les adolescent·es et jeunes » (17 inscrits) ;
-- **1 cours en préparation**, encore masqué : « Lutte contre la désinformation et les propos haineux » (4 modules :
-  le désordre informationnel, le cadre juridique, désinformation et introduction au fact-checking, lutter contre les
-  propos haineux) ;
-- **55 attestations** délivrées.
-
-À renseigner : la part de ces chiffres qui relève du projet PACTE.
-
-## 8. Ce que nous referions autrement
-
-- **Ne pas modifier le cœur de Moodle.** Les changements du formulaire d'inscription seraient mieux placés dans une
-  petite extension d'authentification ou dans le thème : ils survivraient aux mises à jour sans rien réappliquer.
+- **Personnaliser par des extensions, pas en modifiant Moodle.** Les changements du formulaire d'inscription sont
+  mieux placés dans une petite extension d'authentification ou dans le thème : ils survivent aux mises à jour.
 - **Mettre en place les sauvegardes dès le premier jour** : base de données, dossier `moodledata` et sauvegardes de
   cours automatiques de Moodle, copiées hors du serveur.
 - **Préparer le modèle de cours avant les contenus** : un cours vide au bon gabarit, dupliqué pour chaque nouvelle
   formation, évite de refaire à la main les restrictions d'accès de l'attestation.
 
-## 9. Reproduire
+## 8. Reproduire
 
 Pour une organisation qui part de zéro :
 
-1. Un serveur Linux modeste (2 cœurs, 4 Go de mémoire) suffit pour quelques centaines d'apprenants.
+1. Un serveur Linux modeste suffit pour quelques centaines d'apprenants (voir la documentation de Moodle pour le
+   dimensionnement).
 2. Installer Moodle, puis `mod_customcert` et `block_xp` (section 3). Le thème Boost fourni avec Moodle peut
    remplacer le thème commercial.
 3. Appliquer le paramétrage de la section 4.
