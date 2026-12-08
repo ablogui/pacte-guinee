@@ -77,17 +77,17 @@ de l'usager, et les numéros de référence sont attribués par la plateforme, j
 
 ## 6. Évaluer avant de mettre en ligne
 
-Nous avons constitué un **jeu de 60 questions** avec, pour chacune, le comportement attendu (mots qui doivent figurer
-dans la réponse, mots interdits, refus attendu) :
+Nous avons constitué un **jeu de questions de test** avec, pour chacune, le comportement attendu (mots qui doivent
+figurer dans la réponse, mots interdits, refus attendu) :
 
-- 24 questions posées telles quelles par de vrais usagers, fautes comprises (« tu as quoi com progam ») ;
+- des questions posées telles quelles par de vrais usagers, fautes comprises (« tu as quoi com progam ») ;
 - des questions factuelles (dates, résultats, chiffres de la cartographie) ;
 - des questions de suivi (« et son parti ? ») ;
 - des pièges : pronostics, stéréotypes, hors sujet, autres pays, agressivité.
 
-Un script note automatiquement chaque réponse. La nouvelle version a obtenu **35 bonnes réponses sur 37** questions
-comparables, contre 27 pour la première version, qui inventait parfois des chiffres. Le même jeu sert à régler le seuil
-de pertinence : trop bas, le chatbot répond hors sujet ; trop haut, il refuse des questions légitimes.
+Un script note automatiquement chaque réponse, ce qui permet de comparer deux versions du chatbot sur les mêmes
+questions : c'est ainsi que nous avons écarté une première version qui inventait parfois des chiffres. Le même jeu sert
+à régler le seuil de pertinence : trop bas, le chatbot répond hors sujet ; trop haut, il refuse des questions légitimes.
 
 **Leçon** : faites ce jeu de questions avant de coder, et rejouez-le à chaque changement de modèle ou de seuil.
 
