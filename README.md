@@ -20,7 +20,8 @@ reproduire dans son propre contexte électoral.
 
 - [Chatbot web et WhatsApp](methodologie/chatbot.md) : principes, sources, garde-fous, évaluation, déploiement.
 - [Plateforme web](methodologie/plateforme.md) : modules, circuit de vérification, observation électorale.
-- MOOC : conception pédagogique, structure des cours, évaluation et certification (à venir).
+- [Plateforme MOOC](methodologie/mooc.md) : choix techniques, installation, paramétrage, modèle de cours, attestations
+  vérifiables, gamification.
 
 ## Le code
 
