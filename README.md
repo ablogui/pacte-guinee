@@ -14,14 +14,14 @@ reproduire dans son propre contexte électoral.
 | **Plateforme web GuinéeVote** | Information électorale, programmes des candidats, fact-checking (« Désinfox »), observation électorale | https://guineevote.ablogui.org |
 | **Chatbot (web et WhatsApp)** | Réponses sourcées aux questions des citoyens, recueil de rumeurs à vérifier et de signalements d'incidents | https://guineevote.ablogui.org/chatbot et WhatsApp |
 | **MOOC** | Formations en ligne certifiantes, gratuites et accessibles sur smartphone, dont le cours PACTE « Élections et Engagement citoyen » | https://www.formation.ablogui.org (cours : https://formation.ablogui.org/course/info.php?id=6) |
-| **Infographies** | Synthèses visuelles diffusées sur les réseaux sociaux | À renseigner |
+| **Infographies** | Synthèses visuelles diffusées sur les réseaux sociaux | Réseaux sociaux d'ABLOGUI |
 
 ## La méthode
 
 - [Chatbot web et WhatsApp](methodologie/chatbot.md) : principes, sources, garde-fous, évaluation, déploiement.
 - [Plateforme web](methodologie/plateforme.md) : modules, circuit de vérification, observation électorale.
-- [Plateforme MOOC](methodologie/mooc.md) : choix techniques, installation, paramétrage, modèle de cours, attestations
-  vérifiables, gamification.
+- [Plateforme MOOC](methodologie/mooc.md) : choix techniques, installation, paramétrage, modèle de cours, conception
+  pédagogique du cours PACTE, attestations vérifiables, gamification.
 
 ## Le code
 

@@ -71,7 +71,7 @@ soit rapide à remplir sur un téléphone, et qu'on n'ait pas d'identifiant à r
 - Le **courriel sert de nom d'utilisateur** : il est recopié automatiquement à l'envoi du formulaire.
 - La page « mot de passe oublié » ne demande plus que le courriel.
 
-Voir la section 7 pour la manière de faire ces changements sans compliquer les mises à jour de Moodle.
+Voir la section 8 pour la manière de faire ces changements sans compliquer les mises à jour de Moodle.
 
 ## 5. Le modèle de cours
 
@@ -98,7 +98,31 @@ Règles de construction :
 Les seuils et le nombre de quiz se règlent cours par cours. Un cours peut ne comporter que des pages et des documents,
 l'attestation étant alors délivrée sur la seule consultation de tout le contenu.
 
-## 6. La gamification
+## 6. La conception pédagogique : le cours PACTE
+
+Le cours [« Élections et Engagement citoyen »](https://formation.ablogui.org/course/info.php?id=6) applique ce modèle
+à l'éducation électorale. Ses choix pédagogiques :
+
+- **Un public large, sans prérequis** : jeunes, citoyens, membres d'organisations de la société civile, blogueurs et
+  journalistes, futurs observateurs électoraux. Le cours part des bases et ne suppose aucune connaissance juridique.
+- **Une seule source de référence** : tout le contenu est tiré du Code électoral de 2025, avec un expert juriste
+  référent. Le cours rappelle qu'en cas de doute, le texte du Code fait foi.
+- **Un chapitre = une vidéo, une fiche, un quiz** : chaque chapitre commence par une vidéo, suivie d'une fiche
+  « L'essentiel à retenir » (tableaux comparatifs, délais, institutions) et d'un quiz de 5 questions.
+- **S'évaluer avant d'être noté** : une auto-évaluation non notée, où l'apprenant formule ses propres réponses avant de
+  les comparer à la réponse attendue, précède le quiz final de 15 questions.
+- **Appliquer à des situations concrètes** : 9 études de cas, avec un corrigé à déplier (contester un résultat,
+  calculer une répartition de sièges, une jeune électrice qui aura 18 ans juste après la clôture des listes…).
+- **Un glossaire** des termes et des sigles électoraux, consultable à tout moment.
+- **Un support à télécharger** en PDF, qui reprend les fiches, l'auto-évaluation, les études de cas et le glossaire,
+  pour réviser hors connexion.
+- **Une attestation méritée** : elle n'est délivrée qu'une fois toutes les activités terminées et tous les quiz
+  réussis (6/10 au moins).
+
+**Leçon** : séparez le document de travail de l'équipe pédagogique et celui des apprenants. Notre premier support
+téléchargeable contenait les corrigés des quiz ; la version apprenant n'en contient plus.
+
+## 7. La gamification
 
 Chaque cours affiche le bloc **Level Up!**, intitulé « Ma Progression » : l'apprenant gagne des points en avançant,
 monte de niveau et peut se situer dans un classement. Chaque cours a ses propres points. Le bloc s'ajoute cours par
@@ -126,7 +150,7 @@ La progression suit les 10 niveaux par défaut de l'extension :
 la configuration. La version actuelle de l'extension ne lit plus ces réglages. Pour personnaliser les points ou les
 niveaux, passez par l'interface de Level Up!, puis vérifiez dans son journal les points réellement attribués.
 
-## 7. Ce que nous referions autrement
+## 8. Ce que nous referions autrement
 
 - **Personnaliser par des extensions, pas en modifiant Moodle.** Les changements du formulaire d'inscription sont
   mieux placés dans une petite extension d'authentification ou dans le thème : ils survivent aux mises à jour.
@@ -135,7 +159,7 @@ niveaux, passez par l'interface de Level Up!, puis vérifiez dans son journal le
 - **Préparer le modèle de cours avant les contenus** : un cours vide au bon gabarit, dupliqué pour chaque nouvelle
   formation, évite de refaire à la main les restrictions d'accès de l'attestation.
 
-## 8. Reproduire
+## 9. Reproduire
 
 Pour une organisation qui part de zéro :
 
@@ -144,12 +168,10 @@ Pour une organisation qui part de zéro :
 2. Installer Moodle, puis `mod_customcert` et `block_xp` (section 3). Le thème Boost fourni avec Moodle peut
    remplacer le thème commercial.
 3. Appliquer le paramétrage de la section 4.
-4. Construire un premier cours sur le gabarit de la section 5, le faire tester par un petit groupe, puis le dupliquer.
+4. Construire un premier cours sur le gabarit de la section 5 et les principes de la section 6, le faire tester par
+   un petit groupe, puis le dupliquer.
 5. Faire connaître l'adresse de la plateforme et le nom de l'application mobile (Moodle) avec l'adresse du site à
    saisir au premier lancement.
-
-Le volet pédagogique reste à documenter par l'équipe d'ABLOGUI : analyse du besoin, rédaction et relecture des
-contenus, recrutement des apprenants. À renseigner.
 
 ## Licence
 
