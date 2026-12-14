@@ -13,7 +13,7 @@ reproduire dans son propre contexte électoral.
 | --- | --- | --- |
 | **Plateforme web GuinéeVote** | Information électorale, programmes des candidats, fact-checking (« Désinfox »), observation électorale | https://guineevote.ablogui.org |
 | **Chatbot (web et WhatsApp)** | Réponses sourcées aux questions des citoyens, recueil de rumeurs à vérifier et de signalements d'incidents | https://guineevote.ablogui.org/chatbot et WhatsApp |
-| **MOOC** | Formations en ligne certifiantes, gratuites et accessibles sur smartphone | https://www.formation.ablogui.org |
+| **MOOC** | Formations en ligne certifiantes, gratuites et accessibles sur smartphone, dont le cours PACTE « Élections et Engagement citoyen » | https://www.formation.ablogui.org (cours : https://formation.ablogui.org/course/info.php?id=6) |
 | **Infographies** | Synthèses visuelles diffusées sur les réseaux sociaux | À renseigner |
 
 ## La méthode

@@ -2,6 +2,11 @@
 
 Plateforme : https://www.formation.ablogui.org
 
+Cours du projet PACTE : [« Élections et Engagement citoyen »](https://formation.ablogui.org/course/info.php?id=6). Il
+explique le système électoral guinéen, les types de scrutins et les institutions électorales, à partir du Code électoral
+2025. Il comprend des vidéos, des fiches de synthèse, un quiz par chapitre, un quiz final, des études de cas et un
+glossaire, et il délivre une attestation vérifiable par QR code.
+
 Ce document explique comment ABLOGUI a mis en place sa plateforme de formation en ligne : les choix techniques, le
 paramétrage, le modèle de cours et l'exploitation. Il est écrit pour qu'une autre organisation puisse monter la même
 plateforme. Les contenus des cours eux-mêmes ne sont pas couverts ici.
