@@ -26,7 +26,7 @@ violences en ligne, santé). Les contraintes de départ :
 
 | Besoin | Choix | Pourquoi |
 | --- | --- | --- |
-| Logiciel de formation | **Moodle 5.0** (branche LTS) | Libre (GPL), le plus répandu des LMS, application mobile officielle gratuite, suivi d'achèvement et quiz intégrés |
+| Logiciel de formation | **Moodle 5.0** (version stable) | Libre (GPL), très répandu dans l'enseignement, application mobile officielle gratuite, suivi d'achèvement et quiz intégrés |
 | Hébergement | Serveur Linux de l'association, avec Nginx, PHP et MariaDB | Pas de licence ni d'abonnement : seul le serveur est à payer |
 | Accès mobile | Application **Moodle** (Android et iOS) via le service web mobile de Moodle | Lecture des cours sur téléphone, avec téléchargement pour lecture hors connexion |
 | Attestations | Extension **Custom certificate** (`mod_customcert`) | Attestation PDF générée automatiquement, avec code unique et QR code de vérification |
