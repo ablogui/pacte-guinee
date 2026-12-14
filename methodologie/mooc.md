@@ -100,44 +100,31 @@ l'attestation étant alors délivrée sur la seule consultation de tout le conte
 
 ## 6. La gamification
 
-Chaque cours affiche le bloc **Level Up!** : l'apprenant gagne des points en avançant et monte de niveau. Les niveaux
-et les règles par défaut sont posés une fois pour toute la plateforme par un script en ligne de commande, puis
-appliqués à chaque cours qui contient le bloc.
+Chaque cours affiche le bloc **Level Up!**, intitulé « Ma Progression » : l'apprenant gagne des points en avançant,
+monte de niveau et peut se situer dans un classement. Chaque cours a ses propres points. Le bloc s'ajoute cours par
+cours, et la collecte des points doit être activée dans les réglages Level Up! du cours : un bloc affiché sans collecte
+activée ne rapporte rien.
 
-| Niveau | Points requis | Nom |
-| --- | --- | --- |
-| 1 | 0 | Débutant |
-| 2 | 200 | Novice |
-| 3 | 500 | Apprenti |
-| 4 | 1 000 | Intermédiaire |
-| 5 | 1 800 | Confirmé |
-| 6 | 2 800 | Avancé |
-| 7 | 4 200 | Expert |
-| 8 | 6 000 | Maître |
-| 9 | 8 500 | Grand Maître |
-| 10 | 12 000 | Légende ABLOGUI |
+Nous utilisons les règles intégrées à l'extension :
 
 | Action | Points |
 | --- | --- |
-| Consulter un cours, une page ou un document PDF | 5 |
-| Consulter un lien | 3 |
-| Lancer une activité H5P ou vidéo | 10 |
-| Terminer une activité H5P | 15 |
-| Lire une discussion du forum | 5 |
-| Publier dans le forum | 20 |
-| Modifier son message | 10 |
-| Commencer un quiz | 10 |
-| Soumettre un quiz | 25 |
-| Soumettre un devoir | 30 |
-| Recevoir une note de devoir | 10 |
-| Ajouter une entrée au glossaire | 15 |
-| Rejoindre une classe virtuelle | 15 |
-| Terminer une activité | 20 |
-| Terminer un cours | 100 |
-| Obtenir un badge | 50 |
+| Consulter un contenu (page, document, quiz, forum…) | 9 |
+| Produire un contenu (message de forum, devoir…) | 45 |
 
-Les points sont volontairement plus élevés pour **participer** (forum, quiz, devoir) que pour **consulter**, afin de
-récompenser l'effort plutôt que les clics.
+Les points sont cinq fois plus élevés pour **produire** que pour **consulter**, afin de récompenser la participation
+plutôt que les clics. Un garde-fou limite les abus : au plus 10 actions comptées par minute, et la même action n'est pas
+recomptée avant 3 minutes.
+
+La progression suit les 10 niveaux par défaut de l'extension :
+
+| Niveau | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Points requis | 0 | 120 | 276 | 479 | 742 | 1 085 | 1 531 | 2 110 | 2 863 | 3 842 |
+
+**Leçon** : nous avions d'abord préparé un barème détaillé et des niveaux nommés, posés par un script directement dans
+la configuration. La version actuelle de l'extension ne lit plus ces réglages. Pour personnaliser les points ou les
+niveaux, passez par l'interface de Level Up!, puis vérifiez dans son journal les points réellement attribués.
 
 ## 7. Ce que nous referions autrement
 
